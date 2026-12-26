@@ -153,5 +153,6 @@
   "today.summaryDiaper": "Dernière couche",
   "today.summarySleep": "Sommeil aujourd’hui",
   "today.summaryAsleep": "Dort depuis",
-  "today.summaryNone": "—"
+  "today.summaryNone": "—",
+  "start.signInCancelled": "Connexion interrompue. Si l’écran Google a affiché une erreur, le client OAuth Android de cette version de l’application est probablement absent ou incorrect (voir le README, section 1)."
 }

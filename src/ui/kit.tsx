@@ -17,10 +17,14 @@ export const colors = {
   warmInk: '#8a4b25',
 };
 
-/** Shows a failure instead of letting it pass unnoticed. A cancelled Google screen is silent. */
-export function attempt(task: () => Promise<unknown>) {
+/**
+ * Shows a failure instead of letting it pass unnoticed. A cancelled Google screen is silent,
+ * unless the caller gives `onCancel`: Google also reports a refused app as a cancellation.
+ */
+export function attempt(task: () => Promise<unknown>, onCancel?: () => void) {
   task().catch((error: Error & { code?: string }) => {
     if (error.code !== 'E_CANCELLED') Alert.alert('baby-notes', t('common.error', { message: error.message }));
+    else onCancel?.();
   });
 }
 

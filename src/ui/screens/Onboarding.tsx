@@ -14,16 +14,19 @@ export function Onboarding({ family }: { family: Family }) {
   const [busy, setBusy] = useState(false);
 
   // Blocks a second tap that would create a second sheet.
-  const once = (task: () => Promise<void>) => {
+  const once = (task: () => Promise<void>, onCancel?: () => void) => {
     if (busy) return;
     setBusy(true);
-    attempt(() => task().finally(() => setBusy(false)));
+    attempt(() => task().finally(() => setBusy(false)), onCancel);
   };
 
   const signIn = () =>
-    once(async () => {
-      setEmail(await accountEmail(await token(DRIVE_SCOPE, null, true)));
-    });
+    once(
+      async () => {
+        setEmail(await accountEmail(await token(DRIVE_SCOPE, null, true)));
+      },
+      () => Alert.alert(t('start.signInCancelled')),
+    );
 
   const join = () =>
     once(async () => {

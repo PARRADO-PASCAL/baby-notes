@@ -153,5 +153,6 @@
   "today.summaryDiaper": "Last nappy",
   "today.summarySleep": "Sleep today",
   "today.summaryAsleep": "Asleep for",
-  "today.summaryNone": "—"
+  "today.summaryNone": "—",
+  "start.signInCancelled": "Sign-in interrupted. If the Google screen showed an error, the Android OAuth client for this version of the app is probably missing or wrong (see the README, section 1)."
 }
