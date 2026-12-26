@@ -1,0 +1,47 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+
+import { eventFor } from './calendar.ts';
+import { duration, escapeHtml, lastFeeding, nextFeedingAt, runningSleep, timeline } from './daily.ts';
+import { lmsAt, percentile, valueAt, zScore } from './growth.ts';
+import { createRow } from './records.ts';
+
+const who = JSON.parse(readFileSync(new URL('../content/who-growth.json', import.meta.url), 'utf8'));
+const row = (id: string, fields: Record<string, string>) => createRow(fields, 'a@example.com', id, new Date(0));
+
+test('WHO medians match the published standards', () => {
+  assert.equal(valueAt(lmsAt(who.boys.weight, 0)!, 0), 3.3464);
+  assert.equal(valueAt(lmsAt(who.girls.weight, 0)!, 0), 3.2322);
+  assert.equal(valueAt(lmsAt(who.boys.length, 0)!, 0), 49.8842);
+  assert.equal(valueAt(lmsAt(who.girls.head, 0)!, 0), 33.8787);
+  assert.equal(lmsAt(who.boys.weight, 25), null);
+});
+
+test('z-score and percentile', () => {
+  const lms = lmsAt(who.girls.weight, 6.5)!;
+  assert.ok(Math.abs(zScore(lms, valueAt(lms, 1.5)) - 1.5) < 1e-9);
+  assert.ok(Math.abs(percentile(0) - 50) < 1e-6);
+  assert.ok(Math.abs(percentile(1.881) - 97) < 0.05);
+});
+
+test('last feeding, next feeding, running sleep and timeline', () => {
+  const feedings = [row('a', { time: '2026-01-01T08:00:00.000Z' }), row('b', { time: '2026-01-01T11:00:00.000Z' })];
+  assert.equal(lastFeeding(feedings)!.id, 'b');
+  assert.equal(nextFeedingAt('2026-01-01T11:00:00.000Z', 180).toISOString(), '2026-01-01T14:00:00.000Z');
+  const sleeps = [row('s', { start: '2026-01-01T09:00:00.000Z' })];
+  assert.equal(runningSleep(sleeps)!.id, 's');
+  assert.deepEqual(timeline(feedings, sleeps, []).map((e) => e.row.id), ['b', 's', 'a']);
+  assert.equal(duration(125), '2 h 05');
+  assert.equal(escapeHtml('<a>'), '&#60;a&#62;');
+});
+
+test('calendar events carry the three reminders and a stable id', () => {
+  const appointment = row('1b4e28ba-2fa1-11d2-883f-0016d3cca427', { title: 'Visit', date: '2026-03-01', time: '23:30' });
+  const event = eventFor('Appointments', appointment, 'Europe/Paris')!;
+  assert.match(event.id, /^[0-9a-v]+$/);
+  assert.equal(event.end.dateTime, '2026-03-02T00:30:00');
+  assert.deepEqual(event.reminders.overrides.map((o) => o.minutes), [10080, 1440, 60]);
+  assert.equal(eventFor('Tasks', row('t', { title: 'x' }), 'UTC'), null);
+  assert.equal(eventFor('Tasks', row('t', { week: '2026-12-21' }), 'UTC')!.start.dateTime, '2026-12-27T09:00:00');
+});
