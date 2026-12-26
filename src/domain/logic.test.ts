@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 import { eventFor } from './calendar.ts';
-import { duration, escapeHtml, lastFeeding, nextFeedingAt, runningSleep, timeline } from './daily.ts';
+import { duration, escapeHtml, lastFeeding, nextFeedingAt, runningSleep, sleepMinutesToday, timeline } from './daily.ts';
 import { lmsAt, percentile, valueAt, zScore } from './growth.ts';
 import { createRow } from './records.ts';
 
@@ -44,4 +44,16 @@ test('calendar events carry the three reminders and a stable id', () => {
   assert.deepEqual(event.reminders.overrides.map((o) => o.minutes), [10080, 1440, 60]);
   assert.equal(eventFor('Tasks', row('t', { title: 'x' }), 'UTC'), null);
   assert.equal(eventFor('Tasks', row('t', { week: '2026-12-21' }), 'UTC')!.start.dateTime, '2026-12-27T09:00:00');
+});
+
+test('sleep of the day counts only time since local midnight, running sleep included', () => {
+  const now = new Date(2026, 5, 10, 12, 0);
+  const at = (h: number, m = 0, day = 10) => new Date(2026, 5, day, h, m).toISOString();
+  const sleeps = [
+    row('a', { start: at(22, 0, 9), end: at(1, 0) }), // started yesterday: only 1 h counts
+    row('b', { start: at(9, 0), end: at(10, 30) }), // 1 h 30
+    row('c', { start: at(11, 30) }), // still running: 30 min
+  ];
+  assert.equal(sleepMinutesToday(sleeps, now), 60 + 90 + 30);
+  assert.equal(sleepMinutesToday([], now), 0);
 });

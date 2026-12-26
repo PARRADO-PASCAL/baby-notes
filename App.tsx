@@ -6,6 +6,7 @@ import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { useFamily, type Family } from './src/app/family';
 import { ageOf, localDay } from './src/domain/age';
 import { t, type Key } from './src/i18n';
+import { Icon } from './src/ui/icons';
 import { attempt, Body, Button, colors } from './src/ui/kit';
 import { Emergency } from './src/ui/screens/Emergency';
 import { FamilyTab } from './src/ui/screens/FamilyTab';
@@ -39,14 +40,20 @@ function Main() {
   const [tab, setTab] = useState<keyof typeof TABS>('today');
   const [emergency, setEmergency] = useState(false);
   const Screen = TABS[tab];
+  const babyName = String(family.baby?.first_name || 'baby-notes');
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.paper }}>
       <StatusBar style="dark" />
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: 12 }}>
-        <View>
-          <Text style={{ fontSize: 18, fontWeight: '700', color: colors.ink }}>{String(family.baby?.first_name || 'baby-notes')}</Text>
-          <Text style={{ color: colors.soft }}>{ageLabel(family)}</Text>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, flexShrink: 1 }}>
+          <View style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: colors.warm, alignItems: 'center', justifyContent: 'center' }}>
+            <Text style={{ fontSize: 20, fontWeight: '700', color: colors.warmInk }}>{babyName.charAt(0).toUpperCase()}</Text>
+          </View>
+          <View style={{ flexShrink: 1 }}>
+            <Text numberOfLines={1} style={{ fontSize: 18, fontWeight: '700', color: colors.ink }}>{babyName}</Text>
+            <Text style={{ color: colors.soft }}>{ageLabel(family)}</Text>
+          </View>
         </View>
         <Button danger label={t('emergency.button')} onPress={() => setEmergency(true)} />
       </View>
@@ -75,9 +82,12 @@ function Main() {
                 setEmergency(false);
                 setTab(name);
               }}
-              style={{ flex: 1, alignItems: 'center', paddingVertical: 12 }}
+              style={{ flex: 1, alignItems: 'center', paddingVertical: 8, gap: 2 }}
             >
-              <Text numberOfLines={1} style={{ fontSize: 11, fontWeight: tab === name ? '700' : '400', color: tab === name ? colors.main : colors.soft }}>
+              <View style={{ width: 56, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center', backgroundColor: tab === name ? colors.mainSoft : 'transparent' }}>
+                <Icon name={name} size={22} color={tab === name ? colors.main : colors.soft} />
+              </View>
+              <Text numberOfLines={1} style={{ fontSize: 11.5, fontWeight: '500', color: tab === name ? colors.main : colors.soft }}>
                 {t(`tab.${name}` as Key)}
               </Text>
             </Pressable>

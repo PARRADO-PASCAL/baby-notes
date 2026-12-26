@@ -18,6 +18,18 @@ export function runningSleep(sleeps: Row[]): Row | undefined {
   return live(sleeps).find((row) => row.start && !row.end);
 }
 
+/** Minutes slept since local midnight, counting a sleep still running up to now. */
+export function sleepMinutesToday(sleeps: Row[], now: Date): number {
+  const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  let total = 0;
+  for (const row of live(sleeps)) {
+    const start = Math.max(Date.parse(String(row.start)), midnight);
+    const end = Math.min(row.end ? Date.parse(String(row.end)) : now.getTime(), now.getTime());
+    if (Number.isFinite(start) && Number.isFinite(end) && end > start) total += Math.floor((end - start) / 60_000);
+  }
+  return total;
+}
+
 export type Entry = { tab: 'Feedings' | 'Sleep' | 'Diapers'; time: string; row: Row };
 
 /** Daily entries of all three kinds, most recent first. */

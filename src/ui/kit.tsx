@@ -13,6 +13,8 @@ export const colors = {
   mainSoft: '#dcebf2',
   alert: '#b3362f',
   line: '#e2ddd3',
+  warm: '#fbe9dc',
+  warmInk: '#8a4b25',
 };
 
 /** Shows a failure instead of letting it pass unnoticed. A cancelled Google screen is silent. */
@@ -30,8 +32,8 @@ export function Body({ children, soft }: { children: ReactNode; soft?: boolean }
   return <Text style={[styles.body, soft && styles.soft]}>{children}</Text>;
 }
 
-export function Card({ children }: { children: ReactNode }) {
-  return <View style={styles.card}>{children}</View>;
+export function Card({ children, warm }: { children: ReactNode; warm?: boolean }) {
+  return <View style={[styles.card, warm && styles.warmCard]}>{children}</View>;
 }
 
 export function Row({ children }: { children: ReactNode }) {
@@ -49,6 +51,35 @@ export function Button(props: { label: string; onPress: () => void; quiet?: bool
     >
       <Text style={[styles.buttonText, !filled && !props.danger && styles.quietText]}>{props.label}</Text>
     </Pressable>
+  );
+}
+
+/** Small round delete control with a confirmation, so a stray tap cannot remove an entry. */
+export function DeleteButton({ onConfirm }: { onConfirm: () => void }) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={t('common.delete')}
+      hitSlop={6}
+      onPress={() =>
+        Alert.alert(t('common.confirmDelete'), undefined, [
+          { text: t('common.cancel'), style: 'cancel' },
+          { text: t('common.delete'), style: 'destructive', onPress: onConfirm },
+        ])
+      }
+      style={styles.delete}
+    >
+      <Text style={styles.deleteMark}>×</Text>
+    </Pressable>
+  );
+}
+
+export function Stat({ label, value }: { label: string; value: string }) {
+  return (
+    <View style={styles.stat}>
+      <Text style={styles.statValue}>{value}</Text>
+      <Text style={styles.statLabel}>{label}</Text>
+    </View>
   );
 }
 
@@ -86,14 +117,20 @@ export const styles = StyleSheet.create({
   body: { fontSize: 16, lineHeight: 22, color: colors.ink },
   soft: { color: colors.soft, fontSize: 14 },
   card: { backgroundColor: colors.card, borderRadius: 14, padding: 14, gap: 8, borderWidth: 1, borderColor: colors.line },
+  warmCard: { backgroundColor: colors.warm, borderColor: colors.warm },
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, alignItems: 'center' },
-  button: { backgroundColor: colors.main, borderRadius: 10, paddingVertical: 11, paddingHorizontal: 14, borderWidth: 1, borderColor: colors.main },
+  button: { backgroundColor: colors.main, borderRadius: 12, minHeight: 48, justifyContent: 'center', paddingVertical: 11, paddingHorizontal: 14, borderWidth: 1, borderColor: colors.main },
   quiet: { backgroundColor: colors.mainSoft, borderColor: colors.mainSoft },
   danger: { backgroundColor: colors.alert, borderColor: colors.alert },
   buttonText: { color: '#fff', fontWeight: '600', fontSize: 15, textAlign: 'center' },
   quietText: { color: colors.main },
+  delete: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.mainSoft },
+  deleteMark: { color: colors.main, fontSize: 22, lineHeight: 24, fontWeight: '600' },
+  stat: { flex: 1, minWidth: 90, gap: 2 },
+  statValue: { fontSize: 18, fontWeight: '700', color: colors.warmInk },
+  statLabel: { fontSize: 12, color: colors.warmInk },
   field: { gap: 4 },
   label: { color: colors.soft, fontSize: 13 },
-  input: { borderWidth: 1, borderColor: colors.line, borderRadius: 10, padding: 10, fontSize: 16, color: colors.ink, backgroundColor: '#fff' },
+  input: { borderWidth: 1, borderColor: colors.line, borderRadius: 10, padding: 12, minHeight: 48, fontSize: 16, color: colors.ink, backgroundColor: '#fff' },
   link: { color: colors.main, textDecorationLine: 'underline', fontSize: 13 },
 });

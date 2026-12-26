@@ -148,5 +148,10 @@
   "settings.signOut": "Se déconnecter de ce téléphone",
   "settings.signOutWarning": "{count} saisie(s) pas encore envoyée(s) seront perdues. Continuer ?",
   "reminder.feedingTitle": "Bientôt l’heure du repas",
-  "reminder.feedingBody": "D’après le dernier repas noté."
+  "reminder.feedingBody": "D’après le dernier repas noté.",
+  "common.confirmDelete": "Supprimer cette entrée ?",
+  "today.summaryDiaper": "Dernière couche",
+  "today.summarySleep": "Sommeil aujourd’hui",
+  "today.summaryAsleep": "Dort depuis",
+  "today.summaryNone": "—"
 }

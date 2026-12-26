@@ -8,7 +8,7 @@ import { live } from '../../domain/daily';
 import { AVERAGE_MONTH_DAYS, lmsAt, percentile, zScore, type Measure } from '../../domain/growth';
 import { t } from '../../i18n';
 import { GrowthChart } from '../GrowthChart';
-import { Body, Button, Card, Choice, Field, Row, Source, Title } from '../kit';
+import { Body, Button, Card, Choice, DeleteButton, Field, Row, Source, Title } from '../kit';
 
 const COLUMN = { weight: 'weight_kg', length: 'length_cm', head: 'head_cm' } as const;
 
@@ -72,7 +72,7 @@ function Growth({ family }: { family: Family }) {
       {[...rows].reverse().map((row) => (
         <Row key={row.id}>
           <Body>{`${dayToInput(String(row.date))} · ${row.weight_kg ?? '-'} kg · ${row.length_cm ?? '-'} cm · ${row.head_cm ?? '-'} cm`}</Body>
-          <Button quiet label={t('common.delete')} onPress={() => remove('Growth', row)} />
+          <DeleteButton onConfirm={() => remove('Growth', row)} />
         </Row>
       ))}
     </Card>
@@ -107,7 +107,7 @@ function Appointments({ family }: { family: Family }) {
           <Row key={row.id}>
             <Body>{`${dayToInput(String(row.date))} ${row.time} · ${row.title}`}</Body>
             {row.notes ? <Body soft>{String(row.notes)}</Body> : null}
-            <Button quiet label={t('common.delete')} onPress={() => remove('Appointments', row)} />
+            <DeleteButton onConfirm={() => remove('Appointments', row)} />
           </Row>
         ))}
     </Card>
@@ -127,7 +127,7 @@ function Tasks({ family, kind }: { family: Family; kind: 'todo' | 'discuss' }) {
       {rows.map((row) => (
         <Row key={row.id}>
           <Button quiet={!row.done} label={`${row.done ? '✓ ' : ''}${row.title}`} onPress={() => save('Tasks', { done: !row.done }, row.id)} />
-          <Button quiet label={t('common.delete')} onPress={() => remove('Tasks', row)} />
+          <DeleteButton onConfirm={() => remove('Tasks', row)} />
         </Row>
       ))}
       <Field label={t(kind === 'todo' ? 'health.newTask' : 'health.newPoint')} value={title} onChangeText={setTitle} />

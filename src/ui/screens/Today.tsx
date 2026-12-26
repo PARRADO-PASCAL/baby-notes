@@ -1,10 +1,11 @@
 import { useState } from 'react';
+import { View } from 'react-native';
 
 import type { Family } from '../../app/family';
-import { duration, lastFeeding, minutesSince, nextFeedingAt, runningSleep, timeline } from '../../domain/daily';
+import { duration, lastFeeding, live, minutesSince, nextFeedingAt, runningSleep, sleepMinutesToday, timeline } from '../../domain/daily';
 import { t } from '../../i18n';
 import { clock, describe } from '../entry';
-import { Body, Button, Card, Choice, Field, Row, Title } from '../kit';
+import { Body, Button, Card, Choice, DeleteButton, Field, Row, Stat, Title } from '../kit';
 
 export function Today({ family }: { family: Family }) {
   const { view, baby, save, remove, settings } = family;
@@ -14,6 +15,7 @@ export function Today({ family }: { family: Family }) {
   const last = lastFeeding(view.Feedings);
   const sleeping = runningSleep(view.Sleep);
   const feeding = String(baby?.feeding_mode ?? 'mixed');
+  const lastDiaper = live(view.Diapers).sort((a, b) => String(b.time).localeCompare(String(a.time)))[0];
 
   const bottle = (ml: number) => {
     if (ml > 0) save('Feedings', { time: new Date().toISOString(), kind: 'bottle', volume_ml: ml });
@@ -23,11 +25,18 @@ export function Today({ family }: { family: Family }) {
 
   return (
     <>
-      <Card>
+      <Card warm>
         <Title>
           {last ? t('today.sinceFeeding', { duration: duration(minutesSince(String(last.time), now)) }) : t('today.noFeeding')}
         </Title>
         {last && <Body soft>{t('today.nextFeeding', { time: clock(nextFeedingAt(String(last.time), settings.feedingIntervalMinutes)) })}</Body>}
+        <Row>
+          <Stat label={t('today.summaryDiaper')} value={lastDiaper ? clock(String(lastDiaper.time)) : t('today.summaryNone')} />
+          <Stat
+            label={sleeping ? t('today.summaryAsleep') : t('today.summarySleep')}
+            value={duration(sleeping ? minutesSince(String(sleeping.start), now) : sleepMinutesToday(view.Sleep, now))}
+          />
+        </Row>
       </Card>
       {feeding !== 'breast' && (
         <Card>
@@ -37,25 +46,18 @@ export function Today({ family }: { family: Family }) {
               <Button key={ml} label={t('today.bottleButton', { ml })} onPress={() => bottle(ml)} />
             ))}
           </Row>
-          <Field label={t('today.otherVolume')} value={volume} onChangeText={setVolume} keyboardType="number-pad" />
-          <Button
-            quiet
-            label={t('common.add')}
-            onPress={() => {
-              bottle(Number(volume));
-              setVolume('');
-            }}
-          />
-        </Card>
-      )}
-      {feeding !== 'bottle' && (
-        <Card>
-          <Title>{t('today.breast')}</Title>
-          <Body soft>{t('today.breastMinutes')}</Body>
-          <Choice options={[5, 10, 15, 20, 30].map((n) => [n, String(n)])} value={minutes} onChange={setMinutes} />
           <Row>
-            <Button label={t('today.left')} onPress={() => breast('left')} />
-            <Button label={t('today.right')} onPress={() => breast('right')} />
+            <View style={{ flex: 1 }}>
+              <Field label={t('today.otherVolume')} value={volume} onChangeText={setVolume} keyboardType="number-pad" />
+            </View>
+            <Button
+              quiet
+              label={t('common.add')}
+              onPress={() => {
+                bottle(Number(volume));
+                setVolume('');
+              }}
+            />
           </Row>
         </Card>
       )}
@@ -78,14 +80,27 @@ export function Today({ family }: { family: Family }) {
           ))}
         </Row>
       </Card>
+      {feeding !== 'bottle' && (
+        <Card>
+          <Title>{t('today.breast')}</Title>
+          <Body soft>{t('today.breastMinutes')}</Body>
+          <Choice options={[5, 10, 15, 20, 30].map((n) => [n, String(n)])} value={minutes} onChange={setMinutes} />
+          <Row>
+            <Button label={t('today.left')} onPress={() => breast('left')} />
+            <Button label={t('today.right')} onPress={() => breast('right')} />
+          </Row>
+        </Card>
+      )}
       {timeline(view.Feedings, view.Sleep, view.Diapers)
         .slice(0, 5)
         .map((entry) => (
           <Card key={entry.row.id}>
-            <Body>{`${clock(entry.time)} · ${describe(entry)}`}</Body>
-            <Body soft>{t('common.by', { name: entry.row.author })}</Body>
             <Row>
-              <Button quiet label={t('common.delete')} onPress={() => remove(entry.tab, entry.row)} />
+              <View style={{ flex: 1 }}>
+                <Body>{`${clock(entry.time)} · ${describe(entry)}`}</Body>
+                <Body soft>{t('common.by', { name: entry.row.author })}</Body>
+              </View>
+              <DeleteButton onConfirm={() => remove(entry.tab, entry.row)} />
             </Row>
           </Card>
         ))}

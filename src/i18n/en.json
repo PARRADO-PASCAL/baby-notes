@@ -148,5 +148,10 @@
   "settings.signOut": "Sign out on this phone",
   "settings.signOutWarning": "{count} unsent entry(ies) will be lost. Continue?",
   "reminder.feedingTitle": "Almost feeding time",
-  "reminder.feedingBody": "Based on the last logged feed."
+  "reminder.feedingBody": "Based on the last logged feed.",
+  "common.confirmDelete": "Delete this entry?",
+  "today.summaryDiaper": "Last nappy",
+  "today.summarySleep": "Sleep today",
+  "today.summaryAsleep": "Asleep for",
+  "today.summaryNone": "—"
 }

@@ -5,7 +5,7 @@ import guides from '../../content/food-guides.json';
 import { ageOf, dayToInput, foodAllowed, localDay } from '../../domain/age';
 import { live } from '../../domain/daily';
 import { pick, t } from '../../i18n';
-import { Body, Button, Card, Choice, Field, Row, Source, Title } from '../kit';
+import { Body, Button, Card, Choice, DeleteButton, Field, Row, Source, Title } from '../kit';
 
 const CATEGORIES = ['age', 'allergens', 'avoid', 'choking', 'recipes'] as const;
 
@@ -52,7 +52,7 @@ export function Food({ family }: { family: Family }) {
             <Row key={row.id}>
               <Body>{`${dayToInput(String(row.date))} · ${row.food} · ${t(row.liked === 'no' ? 'food.disliked' : 'food.liked')}`}</Body>
               {row.reaction ? <Body soft>{String(row.reaction)}</Body> : null}
-              <Button quiet label={t('common.delete')} onPress={() => remove('Foods', row)} />
+              <DeleteButton onConfirm={() => remove('Foods', row)} />
             </Row>
           ))}
       </Card>

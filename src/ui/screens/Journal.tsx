@@ -7,7 +7,8 @@ import { escapeHtml } from '../../domain/daily';
 import { dayToInput } from '../../domain/age';
 import { t } from '../../i18n';
 import { clock, dayLabel, describe } from '../entry';
-import { attempt, Body, Button, Card, Row, Title } from '../kit';
+import { attempt, Body, Button, Card, DeleteButton, Row, Title } from '../kit';
+import { View } from 'react-native';
 
 export function Journal({ family }: { family: Family }) {
   const { view, baby, remove } = family;
@@ -45,9 +46,11 @@ export function Journal({ family }: { family: Family }) {
             .filter((entry) => dayLabel(entry.time) === day)
             .map((entry) => (
               <Row key={entry.row.id}>
-                <Body>{`${clock(entry.time)} · ${describe(entry)}`}</Body>
-                <Body soft>{t('common.by', { name: entry.row.author })}</Body>
-                <Button quiet label={t('common.delete')} onPress={() => remove(entry.tab, entry.row)} />
+                <View style={{ flex: 1 }}>
+                  <Body>{`${clock(entry.time)} · ${describe(entry)}`}</Body>
+                  <Body soft>{t('common.by', { name: entry.row.author })}</Body>
+                </View>
+                <DeleteButton onConfirm={() => remove(entry.tab, entry.row)} />
               </Row>
             ))}
         </Card>
