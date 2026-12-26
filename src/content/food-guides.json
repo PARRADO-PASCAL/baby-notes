@@ -1,0 +1,302 @@
+[
+ {
+  "id": "start-age",
+  "category": "age",
+  "minMonths": 4,
+  "sourceId": "sante-diversification",
+  "status": "to-be-reviewed",
+  "title": {
+   "fr": "Quand commencer",
+   "en": "When to start"
+  },
+  "body": {
+   "fr": "Entre 4 et 6 mois, jamais avant 4 mois révolus. Demandez conseil pour un bébé prématuré.",
+   "en": "Between 4 and 6 months, never before 4 full months. Ask for advice for a premature baby."
+  }
+ },
+ {
+  "id": "smooth-textures",
+  "category": "age",
+  "minMonths": 4,
+  "sourceId": "spf-diversification",
+  "status": "to-be-reviewed",
+  "title": {
+   "fr": "Premières textures",
+   "en": "First textures"
+  },
+  "body": {
+   "fr": "Commencez par des purées et compotes lisses.",
+   "en": "Start with smooth vegetable and fruit purées."
+  }
+ },
+ {
+  "id": "mashed-textures",
+  "category": "age",
+  "minMonths": 6,
+  "sourceId": "spf-diversification",
+  "status": "to-be-reviewed",
+  "title": {
+   "fr": "Écrasé, puis petits morceaux",
+   "en": "Mashed, then small pieces"
+  },
+  "body": {
+   "fr": "Vers 6 à 8 mois, passez à des aliments écrasés, puis à de petits morceaux mous.",
+   "en": "Around 6 to 8 months, move to mashed foods, then soft small pieces."
+  }
+ },
+ {
+  "id": "chewing",
+  "category": "age",
+  "minMonths": 8,
+  "sourceId": "spf-diversification",
+  "status": "to-be-reviewed",
+  "title": {
+   "fr": "Apprendre à mâcher",
+   "en": "Learning to chew"
+  },
+  "body": {
+   "fr": "Après les morceaux mous viennent les aliments à croquer, à son rythme. Cela l’aide à accepter les morceaux ensuite.",
+   "en": "After soft pieces come foods to bite, at the child's own pace. It helps accept solids later."
+  }
+ },
+ {
+  "id": "appetite",
+  "category": "age",
+  "minMonths": 4,
+  "sourceId": "sante-diversification",
+  "status": "to-be-reviewed",
+  "title": {
+   "fr": "Appétit et satiété",
+   "en": "Appetite and fullness"
+  },
+  "body": {
+   "fr": "Une bouche qui s’ouvre vers la cuillère dit la faim ; une tête qui se détourne dit que c’est assez. L’appétit varie d’un jour à l’autre.",
+   "en": "A mouth opening to the spoon means hunger; a head turning away means enough. Appetite changes from day to day."
+  }
+ },
+ {
+  "id": "refusal",
+  "category": "age",
+  "minMonths": 4,
+  "sourceId": "sante-diversification",
+  "status": "to-be-reviewed",
+  "title": {
+   "fr": "Quand il refuse",
+   "en": "When a food is refused"
+  },
+  "body": {
+   "fr": "Reproposez l’aliment quelques jours plus tard, jusqu’à une dizaine de fois, sans forcer.",
+   "en": "Offer it again a few days later, up to about ten times, without forcing."
+  }
+ },
+ {
+  "id": "allergens",
+  "category": "allergens",
+  "minMonths": 4,
+  "sourceId": "spf-diversification",
+  "status": "to-be-reviewed",
+  "title": {
+   "fr": "Les allergènes",
+   "en": "Allergens"
+  },
+  "body": {
+   "fr": "Gluten, œuf, arachide et produits laitiers peuvent être proposés dès 4 à 6 mois, sans les retarder. En cas d’allergie ou de réaction, parlez-en au médecin.",
+   "en": "Gluten, egg, peanut and dairy can be offered from 4 to 6 months, without delay. With an allergy or a reaction, talk to the doctor."
+  }
+ },
+ {
+  "id": "egg",
+  "category": "allergens",
+  "minMonths": 4,
+  "sourceId": "spf-diversification",
+  "status": "to-be-reviewed",
+  "title": {
+   "fr": "L’œuf",
+   "en": "Egg"
+  },
+  "body": {
+   "fr": "À proposer tôt, toujours bien cuit. Pas de préparation à base d’œuf cru avant 3 ans.",
+   "en": "Offer early, always well cooked. No food made with raw egg before age 3."
+  }
+ },
+ {
+  "id": "peanut",
+  "category": "allergens",
+  "minMonths": 4,
+  "sourceId": "sante-diversification",
+  "status": "to-be-reviewed",
+  "title": {
+   "fr": "L’arachide",
+   "en": "Peanut"
+  },
+  "body": {
+   "fr": "Sous forme de poudre mélangée à un autre aliment. Jamais de cacahuètes entières : elles peuvent l’étouffer.",
+   "en": "As a powder mixed into another food. Never whole peanuts: they can choke a child."
+  }
+ },
+ {
+  "id": "tree-nuts",
+  "category": "allergens",
+  "minMonths": 4,
+  "sourceId": "sante-diversification",
+  "status": "to-be-reviewed",
+  "title": {
+   "fr": "Les fruits à coque",
+   "en": "Tree nuts"
+  },
+  "body": {
+   "fr": "Amande ou noisette en poudre dans une purée ou une compote. Jamais entières.",
+   "en": "Ground almond or hazelnut in a purée or compote. Never whole."
+  }
+ },
+ {
+  "id": "gluten",
+  "category": "allergens",
+  "minMonths": 4,
+  "sourceId": "sante-diversification",
+  "status": "to-be-reviewed",
+  "title": {
+   "fr": "Le gluten",
+   "en": "Gluten"
+  },
+  "body": {
+   "fr": "Il peut être introduit entre 4 et 6 mois, comme les autres aliments.",
+   "en": "It can be introduced between 4 and 6 months, like other foods."
+  }
+ },
+ {
+  "id": "fats",
+  "category": "age",
+  "minMonths": 4,
+  "sourceId": "spf-diversification",
+  "status": "to-be-reviewed",
+  "title": {
+   "fr": "Des matières grasses",
+   "en": "Add fats"
+  },
+  "body": {
+   "fr": "Ajoutez-en dans les plats qui n’en contiennent pas : huile de colza, de noix ou d’olive, en alternance, et parfois un peu de beurre.",
+   "en": "Add fat to meals that have none: rapeseed, walnut or olive oil in turn, sometimes a little butter."
+  }
+ },
+ {
+  "id": "honey",
+  "category": "avoid",
+  "minMonths": 4,
+  "sourceId": "spf-diversification",
+  "status": "to-be-reviewed",
+  "title": {
+   "fr": "Pas de miel avant 1 an",
+   "en": "No honey before 1"
+  },
+  "body": {
+   "fr": "Le miel est à éviter avant 1 an.",
+   "en": "Avoid honey before age 1."
+  }
+ },
+ {
+  "id": "raw-milk",
+  "category": "avoid",
+  "minMonths": 4,
+  "sourceId": "spf-diversification",
+  "status": "to-be-reviewed",
+  "title": {
+   "fr": "Lait cru",
+   "en": "Raw milk"
+  },
+  "body": {
+   "fr": "Pas de lait cru ni de fromages au lait cru avant 5 ans.",
+   "en": "No raw milk or raw-milk cheese before age 5."
+  }
+ },
+ {
+  "id": "raw-animal",
+  "category": "avoid",
+  "minMonths": 4,
+  "sourceId": "spf-diversification",
+  "status": "to-be-reviewed",
+  "title": {
+   "fr": "Cru ou peu cuit",
+   "en": "Raw or undercooked"
+  },
+  "body": {
+   "fr": "Avant 3 ans, pas de viande, poisson, coquillage ou œuf cru ou peu cuit.",
+   "en": "Before age 3, no raw or undercooked meat, fish, shellfish or egg."
+  }
+ },
+ {
+  "id": "soy",
+  "category": "avoid",
+  "minMonths": 4,
+  "sourceId": "spf-diversification",
+  "status": "to-be-reviewed",
+  "title": {
+   "fr": "Le soja",
+   "en": "Soy"
+  },
+  "body": {
+   "fr": "Les produits à base de soja sont déconseillés avant 3 ans.",
+   "en": "Soy products are not advised before age 3."
+  }
+ },
+ {
+  "id": "sugar",
+  "category": "avoid",
+  "minMonths": 4,
+  "sourceId": "spf-diversification",
+  "status": "to-be-reviewed",
+  "title": {
+   "fr": "Le sucre",
+   "en": "Sugar"
+  },
+  "body": {
+   "fr": "Introduisez les produits sucrés le plus tard possible et en petite quantité.",
+   "en": "Introduce sweet foods as late as possible and in small amounts."
+  }
+ },
+ {
+  "id": "choking-foods",
+  "category": "choking",
+  "minMonths": 4,
+  "sourceId": "ameli-choking",
+  "status": "to-be-reviewed",
+  "title": {
+   "fr": "Aliments à risque d’étouffement",
+   "en": "Choking risks"
+  },
+  "body": {
+   "fr": "Cacahuètes, pistaches, graines, noisettes, amandes, bonbons et mini-saucisses sont à tenir hors de portée.",
+   "en": "Keep peanuts, pistachios, seeds, hazelnuts, almonds, sweets and mini sausages out of reach."
+  }
+ },
+ {
+  "id": "eat-seated",
+  "category": "choking",
+  "minMonths": 4,
+  "sourceId": "ameli-choking",
+  "status": "to-be-reviewed",
+  "title": {
+   "fr": "Manger assis",
+   "en": "Eat sitting down"
+  },
+  "body": {
+   "fr": "Faites-le manger assis, et coupez ou écrasez les aliments.",
+   "en": "Have the child eat sitting down, and cut or mash food."
+  }
+ },
+ {
+  "id": "recipe-puree",
+  "category": "recipes",
+  "minMonths": 4,
+  "sourceId": "spf-diversification",
+  "status": "to-be-reviewed",
+  "title": {
+   "fr": "Idée : purée de carotte",
+   "en": "Idea: carrot purée"
+  },
+  "body": {
+   "fr": "Cuisez une carotte jusqu’à ce qu’elle soit très tendre, mixez bien lisse avec un peu d’eau de cuisson, ajoutez un filet d’huile de colza.",
+   "en": "Cook a carrot until very soft, blend smooth with a little cooking water, add a drizzle of rapeseed oil."
+  }
+ }
+]

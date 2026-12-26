@@ -1,0 +1,347 @@
+[
+ {
+  "id": "safe-sleep",
+  "sourceId": "sante-sleep",
+  "status": "to-be-reviewed",
+  "title": {
+   "fr": "Coucher bébé en sécurité",
+   "en": "Putting your baby to sleep safely"
+  },
+  "body": {
+   "fr": "Couchez toujours votre bébé sur le dos, à plat, sur un matelas ferme bien ajusté au lit, avec un drap-housse. Une gigoteuse à sa taille convient. Gardez la chambre autour de 18 à 20 °C.\n\nJusqu’à 2 ans, ni couette, ni couverture, ni oreiller, ni tour de lit dans le lit. Les six premiers mois environ, installez son lit dans votre chambre. Dormir avec bébé dans le même lit est déconseillé.",
+   "en": "Always put your baby down on the back, flat, on a firm mattress that fits the cot, with a fitted sheet. A sleeping bag of the right size is suitable. Keep the room around 18 to 20 °C.\n\nUntil age 2, no duvet, blanket, pillow or bumper in the cot. For about the first six months, keep the cot in your room. Sharing your bed with the baby is advised against."
+  },
+  "questions": [
+   {
+    "question": {
+     "fr": "Dans quelle position coucher bébé ?",
+     "en": "In which position should a baby sleep?"
+    },
+    "options": [
+     {
+      "fr": "Sur le dos",
+      "en": "On the back"
+     },
+     {
+      "fr": "Sur le côté",
+      "en": "On the side"
+     },
+     {
+      "fr": "Sur le ventre",
+      "en": "On the front"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "question": {
+     "fr": "Quelle température pour la chambre ?",
+     "en": "Which room temperature?"
+    },
+    "options": [
+     {
+      "fr": "22 à 24 °C",
+      "en": "22 to 24 °C"
+     },
+     {
+      "fr": "18 à 20 °C",
+      "en": "18 to 20 °C"
+     }
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ {
+  "id": "crying",
+  "sourceId": "ameli-shaking",
+  "status": "to-be-reviewed",
+  "title": {
+   "fr": "Les pleurs : ne jamais secouer",
+   "en": "Crying: never shake a baby"
+  },
+  "body": {
+   "fr": "Un bébé en bonne santé peut pleurer 2 à 3 heures par jour. Vérifiez la faim, la couche, le chaud ou le froid, la fièvre. Bercez, promenez, baissez la lumière et le bruit.\n\nSi vous sentez que vous n’en pouvez plus : couchez bébé sur le dos dans son lit, sortez de la pièce, respirez, appelez un proche ou le 119. Ne secouez jamais un bébé, même très brièvement. Somnolence inhabituelle, convulsions, gêne pour respirer : appelez le 15 ou le 112 (114 par SMS).",
+   "en": "A healthy baby may cry 2 to 3 hours a day. Check hunger, the nappy, heat or cold, fever. Rock, walk, dim lights and noise.\n\nIf you feel you cannot cope: lay the baby on the back in the cot, leave the room, breathe, call someone you trust or 119. Never shake a baby, even briefly. Unusual sleepiness, seizures, trouble breathing: call 15 or 112 (114 by text)."
+  },
+  "questions": [
+   {
+    "question": {
+     "fr": "Vous êtes à bout. Que faire ?",
+     "en": "You cannot cope any more. What do you do?"
+    },
+    "options": [
+     {
+      "fr": "Poser bébé dans son lit et sortir un moment",
+      "en": "Lay the baby in the cot and step out"
+     },
+     {
+      "fr": "Le secouer doucement",
+      "en": "Shake the baby gently"
+     }
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ {
+  "id": "fever",
+  "sourceId": "sante-fever",
+  "status": "to-be-reviewed",
+  "title": {
+   "fr": "La fièvre du nourrisson",
+   "en": "Fever in infants"
+  },
+  "body": {
+   "fr": "On parle de fièvre au-dessus de 38 °C, mesurée de préférence avec un thermomètre électronique rectal.\n\nAvant 3 mois, un bébé fiévreux doit être vu le jour même, de préférence aux urgences. Avant 6 mois, au-delà de 38,9 °C, consultez en urgence, comme pour un enfant tout mou. Convulsions, difficulté à respirer, lèvres ou peau bleutées, nuque raide : appelez le 15 ou le 112.",
+   "en": "Fever means above 38 °C, preferably measured with an electronic rectal thermometer.\n\nUnder 3 months, a baby with a fever must be seen the same day, preferably at an emergency department. Under 6 months, above 38.9 °C, seek urgent care, as for a floppy child. Seizures, trouble breathing, bluish lips or skin, stiff neck: call 15 or 112."
+  },
+  "questions": [
+   {
+    "question": {
+     "fr": "Un bébé de 2 mois a 38,4 °C :",
+     "en": "A 2-month-old has 38.4 °C:"
+    },
+    "options": [
+     {
+      "fr": "On attend demain",
+      "en": "Wait until tomorrow"
+     },
+     {
+      "fr": "Il doit être vu le jour même",
+      "en": "Seen the same day"
+     }
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ {
+  "id": "emergency-numbers",
+  "sourceId": "sp-emergency",
+  "status": "to-be-reviewed",
+  "title": {
+   "fr": "Les numéros d’urgence",
+   "en": "Emergency numbers"
+  },
+  "body": {
+   "fr": "15 : le Samu, pour une urgence médicale. 112 : le numéro d’urgence européen, depuis n’importe quel téléphone. 114 : pour les personnes sourdes, malentendantes ou aphasiques, par SMS, application, visio ou tchat.\n\nIndiquez qui vous êtes, l’adresse exacte et ce qui se passe.",
+   "en": "15: Samu, for a medical emergency. 112: the European emergency number, from any phone. 114: for people who are deaf, hard of hearing or aphasic, by text, app, video or chat.\n\nSay who you are, the exact address and what is happening."
+  },
+  "questions": [
+   {
+    "question": {
+     "fr": "Quel numéro pour le Samu ?",
+     "en": "Which number reaches the Samu?"
+    },
+    "options": [
+     {
+      "fr": "15",
+      "en": "15"
+     },
+     {
+      "fr": "114",
+      "en": "114"
+     }
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ {
+  "id": "bottles",
+  "sourceId": "anses-bottle",
+  "status": "to-be-reviewed",
+  "title": {
+   "fr": "Préparer un biberon",
+   "en": "Preparing a bottle"
+  },
+  "body": {
+   "fr": "La poudre n’est pas stérile : mélangez-la à l’eau juste avant le repas. Utilisez de l’eau froide du robinet après l’avoir laissée couler quelques secondes, ni filtrée, ni adoucie, ni gazeuse.\n\nÀ température ambiante, le biberon se donne dans l’heure, sinon on le jette. Réchauffé, il se finit en 30 minutes. Évitez le micro-ondes et testez la température sur votre poignet. La stérilisation n’est pas indispensable.",
+   "en": "Powder is not sterile: mix it with water just before the feed. Use cold tap water after running it a few seconds; not filtered, softened or sparkling.\n\nAt room temperature, give the bottle within one hour or throw it away. Once reheated, finish it within 30 minutes. Avoid the microwave and test on your wrist. Sterilising is not essential."
+  },
+  "questions": [
+   {
+    "question": {
+     "fr": "Un biberon à température ambiante se garde :",
+     "en": "At room temperature a bottle keeps:"
+    },
+    "options": [
+     {
+      "fr": "1 heure au plus",
+      "en": "1 hour at most"
+     },
+     {
+      "fr": "4 heures",
+      "en": "4 hours"
+     }
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ {
+  "id": "breastfeeding",
+  "sourceId": "sante-breastfeeding",
+  "status": "to-be-reviewed",
+  "title": {
+   "fr": "Démarrer l’allaitement",
+   "en": "Starting to breastfeed"
+  },
+  "body": {
+   "fr": "Allaitez à la demande, de jour comme de nuit. Proposez les deux seins et commencez la tétée suivante par le dernier. La bouche de bébé est grande ouverte et couvre une bonne partie de l’aréole.\n\nLa douleur n’est pas normale : rompez la succion avec le petit doigt et repositionnez. Demandez de l’aide à une sage-femme, une infirmière ou une association.",
+   "en": "Feed on demand, day and night. Offer both breasts and start the next feed with the last one. The baby's mouth is wide open and covers much of the areola.\n\nPain is not normal: break the suction with your little finger and reposition. Ask a midwife, a nurse or a support group for help."
+  },
+  "questions": [
+   {
+    "question": {
+     "fr": "La tétée fait mal :",
+     "en": "Feeding hurts:"
+    },
+    "options": [
+     {
+      "fr": "C’est normal",
+      "en": "That is normal"
+     },
+     {
+      "fr": "On repositionne et on demande de l’aide",
+      "en": "Reposition and ask for help"
+     }
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ {
+  "id": "screens",
+  "sourceId": "spf-parents",
+  "status": "to-be-reviewed",
+  "title": {
+   "fr": "Les écrans avant 3 ans",
+   "en": "Screens before age 3"
+  },
+  "body": {
+   "fr": "Avant 3 ans, évitez la télévision allumée dans la pièce, même si l’enfant ne la regarde pas. Ne donnez pas de tablette ou de téléphone pour le calmer, pendant les repas ou avant de dormir.\n\nLe plus précieux reste de parler et de jouer avec lui.",
+   "en": "Before age 3, avoid having the television on in the room, even if the child is not watching. Do not hand over a tablet or phone to calm the child, at meals or before sleep.\n\nTalking and playing together matters most."
+  },
+  "questions": [
+   {
+    "question": {
+     "fr": "La télévision allumée sans que bébé la regarde :",
+     "en": "Television on while the baby is not watching:"
+    },
+    "options": [
+     {
+      "fr": "À éviter",
+      "en": "Better avoided"
+     },
+     {
+      "fr": "Sans importance",
+      "en": "Does not matter"
+     }
+    ],
+    "answer": 0
+   }
+  ]
+ },
+ {
+  "id": "baby-blues",
+  "sourceId": "sante-postpartum",
+  "status": "to-be-reviewed",
+  "title": {
+   "fr": "Baby blues ou dépression ?",
+   "en": "Baby blues or depression?"
+  },
+  "body": {
+   "fr": "Quelques jours après la naissance, pleurs et sautes d’humeur sont fréquents : le baby blues passe seul.\n\nSi cela dure plus de deux semaines, parlez-en à une sage-femme, à votre médecin ou à la PMI. La dépression du post-partum touche aussi des pères et elle se soigne. En cas d’idées noires, appelez le 15 ou le 3114 sans attendre.",
+   "en": "A few days after birth, tears and mood swings are common: the baby blues pass on their own.\n\nIf it lasts more than two weeks, talk to a midwife, your doctor or the mother and child health centre. Postpartum depression also affects fathers and it can be treated. With dark thoughts, call 15 or 3114 without waiting."
+  },
+  "questions": [
+   {
+    "question": {
+     "fr": "Au-delà de quelle durée en parler ?",
+     "en": "After how long should you talk about it?"
+    },
+    "options": [
+     {
+      "fr": "Deux semaines",
+      "en": "Two weeks"
+     },
+     {
+      "fr": "Six mois",
+      "en": "Six months"
+     }
+    ],
+    "answer": 0
+   }
+  ],
+  "extraSourceIds": [
+   "gov-3114"
+  ]
+ },
+ {
+  "id": "first-foods",
+  "sourceId": "sante-diversification",
+  "status": "to-be-reviewed",
+  "title": {
+   "fr": "Commencer la diversification",
+   "en": "Starting solid foods"
+  },
+  "body": {
+   "fr": "La diversification débute entre 4 et 6 mois, jamais avant 4 mois révolus. Les aliments allergènes (œuf, arachide ou fruits à coque en poudre, gluten) se découvrent dans cette période ; en cas d’allergie dans la famille, demandez d’abord un avis médical.\n\nCommencez par quelques cuillères. Un aliment refusé se représente un autre jour, jusqu’à une dizaine de fois. Ne forcez jamais.",
+   "en": "Solid foods start between 4 and 6 months, never before 4 full months. Allergenic foods (egg, ground peanut or nuts, gluten) are introduced in that window; with allergies in the family, ask a doctor first.\n\nStart with a few spoonfuls. Offer a refused food again another day, up to about ten times. Never force."
+  },
+  "questions": [
+   {
+    "question": {
+     "fr": "Un aliment est refusé :",
+     "en": "A food is refused:"
+    },
+    "options": [
+     {
+      "fr": "On l’abandonne",
+      "en": "Give up on it"
+     },
+     {
+      "fr": "On le repropose plus tard",
+      "en": "Offer it again later"
+     }
+    ],
+    "answer": 1
+   }
+  ],
+  "minMonths": 4
+ },
+ {
+  "id": "choking",
+  "sourceId": "ameli-choking",
+  "status": "to-be-reviewed",
+  "title": {
+   "fr": "Étouffement : les gestes",
+   "en": "Choking: what to do"
+  },
+  "body": {
+   "fr": "S’il tousse avec force et respire, n’intervenez pas. S’il ne peut ni tousser ni crier, appelez le 15 ou le 112.\n\nAvant 1 an : à plat ventre sur votre avant-bras, tête plus basse que le corps, jusqu’à 5 claques dans le dos ; puis sur le dos, 5 compressions au milieu de la poitrine avec deux doigts. Alternez. Après 1 an : claques dans le dos, puis compressions abdominales (Heimlich). Une formation aux premiers secours est le meilleur moyen d’être prêt.",
+   "en": "If the child coughs hard and breathes, do not intervene. If unable to cough or cry, call 15 or 112.\n\nUnder 1 year: face down on your forearm, head lower than the body, up to 5 back blows; then on the back, 5 compressions in the middle of the chest with two fingers. Alternate. Over 1 year: back blows, then abdominal thrusts (Heimlich). A first aid course is the best way to be ready."
+  },
+  "questions": [
+   {
+    "question": {
+     "fr": "Un bébé de 8 mois s’étouffe sans un bruit :",
+     "en": "An 8-month-old chokes silently:"
+    },
+    "options": [
+     {
+      "fr": "Claques dans le dos puis compressions thoraciques",
+      "en": "Back blows then chest compressions"
+     },
+     {
+      "fr": "Compressions abdominales",
+      "en": "Abdominal thrusts"
+     }
+    ],
+    "answer": 0
+   }
+  ]
+ }
+]
