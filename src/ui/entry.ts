@@ -8,7 +8,13 @@ export const dayLabel = (moment: string) =>
   new Date(moment).toLocaleDateString(language(), { weekday: 'long', day: 'numeric', month: 'long' });
 
 export function describe({ tab, row }: Entry): string {
-  if (tab === 'Diapers') return t('journal.diaper', { kind: t(`diaper.${row.kind as 'wet' | 'dirty' | 'both'}`) });
+  if (tab === 'Diapers') {
+    const kind = t(`diaper.${row.kind as 'wet' | 'dirty' | 'both'}`);
+    const stool = String(row.stool ?? '');
+    // "Normal" is the default and not worth repeating on every line.
+    if (!stool || stool === 'normal') return t('journal.diaper', { kind });
+    return t('journal.diaperStool', { kind, stool: t(`stool.${stool as 'soft' | 'diarrhea' | 'constipated'}`).toLowerCase() });
+  }
   if (tab === 'Sleep') {
     if (!row.end) return t('journal.sleeping', { duration: duration(minutesSince(String(row.start), new Date())) });
     return t('journal.sleep', { duration: duration(minutesSince(String(row.start), new Date(String(row.end)))) });

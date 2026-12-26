@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { View } from 'react-native';
+import { Alert, View } from 'react-native';
 
 import type { Family } from '../../app/family';
-import { duration, lastFeeding, live, minutesSince, nextFeedingAt, runningSleep, sleepMinutesToday, timeline } from '../../domain/daily';
+import { duration, lastFeeding, live, minutesSince, momentFromInput, nextFeedingAt, runningSleep, sleepMinutesToday, timeline } from '../../domain/daily';
 import { t } from '../../i18n';
 import { clock, describe } from '../entry';
 import { Body, Button, Card, Choice, DeleteButton, Field, Row, Stat, Title } from '../kit';
@@ -11,17 +11,55 @@ export function Today({ family }: { family: Family }) {
   const { view, baby, save, remove, settings } = family;
   const [volume, setVolume] = useState('');
   const [minutes, setMinutes] = useState(10);
+  const [at, setAt] = useState('');
+  const [stool, setStool] = useState<'normal' | 'soft' | 'diarrhea' | 'constipated'>('normal');
   const now = new Date();
   const last = lastFeeding(view.Feedings);
   const sleeping = runningSleep(view.Sleep);
   const feeding = String(baby?.feeding_mode ?? 'mixed');
   const lastDiaper = live(view.Diapers).sort((a, b) => String(b.time).localeCompare(String(a.time)))[0];
 
-  const bottle = (ml: number) => {
-    if (ml > 0) save('Feedings', { time: new Date().toISOString(), kind: 'bottle', volume_ml: ml });
+  /** The moment typed in the time field, or now. Shows an error and gives null when it cannot be read. */
+  const moment = (): string | null => {
+    const value = momentFromInput(at, new Date());
+    if (!value) Alert.alert(t('common.invalidDate'));
+    return value;
   };
-  const breast = (side: string) =>
-    save('Feedings', { time: new Date().toISOString(), kind: 'breast', side, duration_min: minutes });
+  // The time applies to one entry only, so the field is emptied once it was used.
+  const logged = () => setAt('');
+
+  const bottle = (ml: number) => {
+    const time = ml > 0 ? moment() : null;
+    if (!time) return;
+    save('Feedings', { time, kind: 'bottle', volume_ml: ml });
+    logged();
+  };
+  const breast = (side: string) => {
+    const time = moment();
+    if (!time) return;
+    save('Feedings', { time, kind: 'breast', side, duration_min: minutes });
+    logged();
+  };
+  const diaper = (kind: 'wet' | 'dirty' | 'both') => {
+    const time = moment();
+    if (!time) return;
+    save('Diapers', { time, kind, stool: kind === 'wet' ? '' : stool });
+    setStool('normal');
+    logged();
+  };
+  const fallAsleep = () => {
+    const start = moment();
+    if (!start) return;
+    save('Sleep', { start });
+    logged();
+  };
+  const wakeUp = () => {
+    const end = moment();
+    if (!end) return;
+    if (Date.parse(end) <= Date.parse(String(sleeping!.start))) return Alert.alert(t('today.sleepEndBeforeStart'));
+    save('Sleep', { end }, sleeping!.id);
+    logged();
+  };
 
   return (
     <>
@@ -37,6 +75,9 @@ export function Today({ family }: { family: Family }) {
             value={duration(sleeping ? minutesSince(String(sleeping.start), now) : sleepMinutesToday(view.Sleep, now))}
           />
         </Row>
+      </Card>
+      <Card>
+        <Field label={t('today.at')} value={at} onChangeText={setAt} keyboardType="numbers-and-punctuation" />
       </Card>
       {feeding !== 'breast' && (
         <Card>
@@ -66,17 +107,23 @@ export function Today({ family }: { family: Family }) {
         {sleeping ? (
           <Button
             label={t('today.sleepStop', { duration: duration(minutesSince(String(sleeping.start), now)) })}
-            onPress={() => save('Sleep', { end: new Date().toISOString() }, sleeping.id)}
+            onPress={wakeUp}
           />
         ) : (
-          <Button label={t('today.sleepStart')} onPress={() => save('Sleep', { start: new Date().toISOString() })} />
+          <Button label={t('today.sleepStart')} onPress={fallAsleep} />
         )}
       </Card>
       <Card>
         <Title>{t('today.diaper')}</Title>
+        <Body soft>{t('today.stool')}</Body>
+        <Choice
+          options={(['normal', 'soft', 'diarrhea', 'constipated'] as const).map((value) => [value, t(`stool.${value}`)])}
+          value={stool}
+          onChange={setStool}
+        />
         <Row>
           {(['wet', 'dirty', 'both'] as const).map((kind) => (
-            <Button key={kind} label={t(`diaper.${kind}`)} onPress={() => save('Diapers', { time: new Date().toISOString(), kind })} />
+            <Button key={kind} label={t(`diaper.${kind}`)} onPress={() => diaper(kind)} />
           ))}
         </Row>
       </Card>

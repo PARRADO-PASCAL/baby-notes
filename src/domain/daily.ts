@@ -1,3 +1,4 @@
+import { timeFromInput } from './age.ts';
 import type { Row } from './records.ts';
 
 export const live = (rows: Row[]) => rows.filter((row) => !row.deleted);
@@ -56,4 +57,18 @@ export function exportFileName(now: Date): string {
   const two = (n: number) => String(n).padStart(2, '0');
   const day = `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`;
   return `baby-notes-${day}-${two(now.getHours())}${two(now.getMinutes())}.pdf`;
+}
+
+/**
+ * The moment an entry is logged at: now when the field is empty, otherwise today at the typed
+ * time (HH:MM). A time still ahead of now means the evening before, for a night feed typed after midnight.
+ */
+export function momentFromInput(text: string, now: Date): string | null {
+  if (!text.trim()) return now.toISOString();
+  const time = timeFromInput(text);
+  if (!time) return null;
+  const [hours, minutes] = time.split(':').map(Number) as [number, number];
+  const moment = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hours, minutes);
+  if (moment.getTime() > now.getTime() + 60_000) moment.setDate(moment.getDate() - 1);
+  return moment.toISOString();
 }

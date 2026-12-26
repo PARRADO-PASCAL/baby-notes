@@ -5,7 +5,7 @@ export const TABS = {
   Baby: ['first_name', 'date', 'born', 'sex', 'feeding_mode', 'priorities', 'solids_started', 'photos_folder_id'],
   Feedings: ['time', 'kind', 'volume_ml', 'side', 'duration_min'],
   Sleep: ['start', 'end'],
-  Diapers: ['time', 'kind'],
+  Diapers: ['time', 'kind', 'stool'],
   Growth: ['date', 'weight_kg', 'length_cm', 'head_cm'],
   Appointments: ['title', 'date', 'time', 'notes'],
   Tasks: ['title', 'week', 'done', 'kind'],

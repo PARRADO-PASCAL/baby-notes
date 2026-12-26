@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 import { eventFor } from './calendar.ts';
-import { duration, escapeHtml, exportFileName, lastFeeding, nextFeedingAt, runningSleep, sleepMinutesToday, timeline } from './daily.ts';
+import { duration, escapeHtml, exportFileName, lastFeeding, momentFromInput, nextFeedingAt, runningSleep, sleepMinutesToday, timeline } from './daily.ts';
 import { lmsAt, percentile, valueAt, zScore } from './growth.ts';
 import { createRow } from './records.ts';
 
@@ -61,4 +61,15 @@ test('sleep of the day counts only time since local midnight, running sleep incl
 test('exported reports get a dated, sortable file name in local time', () => {
   assert.equal(exportFileName(new Date(2026, 11, 6, 9, 5)), 'baby-notes-2026-12-06-0905.pdf');
   assert.notEqual(exportFileName(new Date(2026, 11, 6, 9, 5)), exportFileName(new Date(2026, 11, 6, 9, 6)));
+});
+
+test('the time typed for an entry is today, or yesterday when it is still ahead of now', () => {
+  const now = new Date(2026, 5, 10, 12, 0);
+  assert.equal(momentFromInput('', now), now.toISOString());
+  assert.equal(momentFromInput('11:30', now), new Date(2026, 5, 10, 11, 30).toISOString());
+  assert.equal(momentFromInput('9h05', now), new Date(2026, 5, 10, 9, 5).toISOString());
+  // Typed at 00:10 for a feed at 23:40: that was last evening.
+  assert.equal(momentFromInput('23:40', new Date(2026, 5, 11, 0, 10)), new Date(2026, 5, 10, 23, 40).toISOString());
+  assert.equal(momentFromInput('25:00', now), null);
+  assert.equal(momentFromInput('abc', now), null);
 });
