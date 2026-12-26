@@ -72,3 +72,8 @@ export function momentFromInput(text: string, now: Date): string | null {
   if (moment.getTime() > now.getTime() + 60_000) moment.setDate(moment.getDate() - 1);
   return moment.toISOString();
 }
+
+/** The calendar day of one date joined to the clock time of another, as two pickers give them. */
+export function combineDayAndTime(day: Date, time: Date): Date {
+  return new Date(day.getFullYear(), day.getMonth(), day.getDate(), time.getHours(), time.getMinutes());
+}

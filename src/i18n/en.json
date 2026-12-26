@@ -169,5 +169,12 @@
   "stool.diarrhea": "Diarrhoea",
   "stool.constipated": "Constipation",
   "journal.diaperStool": "Nappy: {kind} ({stool})",
-  "today.sleepEndBeforeStart": "The wake-up time must be after the fall-asleep time."
+  "today.sleepEndBeforeStart": "The wake-up time must be after the fall-asleep time.",
+  "entry.edit": "Edit the time",
+  "entry.time": "Time",
+  "entry.start": "Fell asleep",
+  "entry.end": "Woke up",
+  "entry.future": "This time is in the future.",
+  "entry.hint": "Tap to edit the time",
+  "common.close": "Close"
 }

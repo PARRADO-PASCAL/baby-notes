@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 import { eventFor } from './calendar.ts';
-import { duration, escapeHtml, exportFileName, lastFeeding, momentFromInput, nextFeedingAt, runningSleep, sleepMinutesToday, timeline } from './daily.ts';
+import { combineDayAndTime, duration, escapeHtml, exportFileName, lastFeeding, momentFromInput, nextFeedingAt, runningSleep, sleepMinutesToday, timeline } from './daily.ts';
 import { lmsAt, percentile, valueAt, zScore } from './growth.ts';
 import { createRow } from './records.ts';
 
@@ -72,4 +72,9 @@ test('the time typed for an entry is today, or yesterday when it is still ahead 
   assert.equal(momentFromInput('23:40', new Date(2026, 5, 11, 0, 10)), new Date(2026, 5, 10, 23, 40).toISOString());
   assert.equal(momentFromInput('25:00', now), null);
   assert.equal(momentFromInput('abc', now), null);
+});
+
+test('a day picker and a time picker give one moment', () => {
+  const moment = combineDayAndTime(new Date(2026, 5, 9, 18, 45), new Date(2020, 0, 1, 7, 15));
+  assert.equal(moment.getTime(), new Date(2026, 5, 9, 7, 15).getTime());
 });

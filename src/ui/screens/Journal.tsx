@@ -10,6 +10,7 @@ import { escapeHtml, exportFileName, live, timeline } from '../../domain/daily';
 import { dayToInput } from '../../domain/age';
 import { language, t } from '../../i18n';
 import { clock, dayLabel, describe } from '../entry';
+import { EntryLine } from '../EntryLine';
 import { attempt, Body, Button, Card, DeleteButton, Row, Title } from '../kit';
 
 export function Journal({ family }: { family: Family }) {
@@ -99,10 +100,7 @@ export function Journal({ family }: { family: Family }) {
             .filter((entry) => dayLabel(entry.time) === day)
             .map((entry) => (
               <Row key={entry.row.id}>
-                <View style={{ flex: 1 }}>
-                  <Body>{`${clock(entry.time)} · ${describe(entry)}`}</Body>
-                  <Body soft>{t('common.by', { name: entry.row.author })}</Body>
-                </View>
+                <EntryLine entry={entry} family={family} />
                 <DeleteButton onConfirm={() => remove(entry.tab, entry.row)} />
               </Row>
             ))}

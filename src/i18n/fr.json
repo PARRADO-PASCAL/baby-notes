@@ -169,5 +169,12 @@
   "stool.diarrhea": "Diarrhée",
   "stool.constipated": "Constipation",
   "journal.diaperStool": "Couche : {kind} ({stool})",
-  "today.sleepEndBeforeStart": "L’heure de réveil doit être après l’endormissement."
+  "today.sleepEndBeforeStart": "L’heure de réveil doit être après l’endormissement.",
+  "entry.edit": "Modifier l’heure",
+  "entry.time": "Heure",
+  "entry.start": "Endormissement",
+  "entry.end": "Réveil",
+  "entry.future": "Cette heure est dans le futur.",
+  "entry.hint": "Touchez pour modifier l’heure",
+  "common.close": "Fermer"
 }

@@ -4,7 +4,8 @@ import { Alert, View } from 'react-native';
 import type { Family } from '../../app/family';
 import { duration, lastFeeding, live, minutesSince, momentFromInput, nextFeedingAt, runningSleep, sleepMinutesToday, timeline } from '../../domain/daily';
 import { t } from '../../i18n';
-import { clock, describe } from '../entry';
+import { clock } from '../entry';
+import { EntryLine } from '../EntryLine';
 import { Body, Button, Card, Choice, DeleteButton, Field, Row, Stat, Title } from '../kit';
 
 export function Today({ family }: { family: Family }) {
@@ -143,10 +144,7 @@ export function Today({ family }: { family: Family }) {
         .map((entry) => (
           <Card key={entry.row.id}>
             <Row>
-              <View style={{ flex: 1 }}>
-                <Body>{`${clock(entry.time)} · ${describe(entry)}`}</Body>
-                <Body soft>{t('common.by', { name: entry.row.author })}</Body>
-              </View>
+              <EntryLine entry={entry} family={family} />
               <DeleteButton onConfirm={() => remove(entry.tab, entry.row)} />
             </Row>
           </Card>
