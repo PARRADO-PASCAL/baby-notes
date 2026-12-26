@@ -162,7 +162,6 @@
   "journal.exportsUnavailable": "List unavailable for now (network or Drive access).",
   "journal.exportDeleted": "Moved to the Drive bin.",
   "common.open": "Open",
-  "today.at": "Time (HH:MM), empty = now",
   "today.stool": "Stool",
   "stool.normal": "Normal",
   "stool.soft": "Soft",
