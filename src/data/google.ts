@@ -148,6 +148,47 @@ export async function uploadPhoto(email: string, folderId: string, name: string,
   return file.webViewLink;
 }
 
+export type ExportedFile = { id: string; name: string; createdTime: string; webViewLink: string };
+
+/** The `exports` folder inside the family folder, created on first use. */
+async function exportsFolder(email: string, familyFolderId: string): Promise<string> {
+  const query = encodeURIComponent(`'${familyFolderId}' in parents and name='exports' and mimeType='${FOLDER_TYPE}' and trashed=false`);
+  const found = await drive<{ files: { id: string }[] }>(email, `${DRIVE}/files?q=${query}&fields=files(id)`);
+  return found.files[0]?.id ?? (await newFile(email, 'exports', FOLDER_TYPE, familyFolderId)).id;
+}
+
+/** Stores a PDF report in the family Drive, in `exports`, and returns the saved file. */
+export async function saveExport(email: string, familyFolderId: string, name: string, bytes: Uint8Array): Promise<ExportedFile> {
+  const folder = await exportsFolder(email, familyFolderId);
+  const fields = 'id,name,createdTime,webViewLink';
+  const session = await call(email, DRIVE_SCOPE, `https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&fields=${fields}`, {
+    method: 'POST',
+    json: { name, parents: [folder] },
+    headers: { 'X-Upload-Content-Type': 'application/pdf' },
+  });
+  return drive<ExportedFile>(email, session.headers.get('location')!, {
+    method: 'PUT',
+    body: bytes,
+    headers: { 'Content-Type': 'application/pdf' },
+  });
+}
+
+/** Reports saved so far, newest first. Only the files this app can see, as drive.file allows. */
+export async function listExports(email: string, familyFolderId: string): Promise<ExportedFile[]> {
+  const folder = await exportsFolder(email, familyFolderId);
+  const query = encodeURIComponent(`'${folder}' in parents and trashed=false`);
+  const data = await drive<{ files: ExportedFile[] }>(
+    email,
+    `${DRIVE}/files?q=${query}&orderBy=createdTime%20desc&pageSize=50&fields=files(id,name,createdTime,webViewLink)`,
+  );
+  return data.files;
+}
+
+/** Moves a report to the Drive bin, where it can still be restored. */
+export function deleteExport(email: string, fileId: string) {
+  return drive(email, `${DRIVE}/files/${fileId}`, { method: 'PATCH', json: { trashed: true } });
+}
+
 /** Creates or replaces a calendar event; the fixed id makes retries harmless. */
 export async function putEvent(email: string, event: { id: string }) {
   try {

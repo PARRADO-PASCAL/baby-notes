@@ -1,17 +1,36 @@
+import { File } from 'expo-file-system';
 import * as Print from 'expo-print';
 import * as Sharing from 'expo-sharing';
+import { useCallback, useEffect, useState } from 'react';
+import { Alert, Linking, View } from 'react-native';
 
 import type { Family } from '../../app/family';
-import { live, timeline } from '../../domain/daily';
-import { escapeHtml } from '../../domain/daily';
+import { deleteExport, listExports, saveExport, type ExportedFile } from '../../data/google';
+import { escapeHtml, exportFileName, live, timeline } from '../../domain/daily';
 import { dayToInput } from '../../domain/age';
-import { t } from '../../i18n';
+import { language, t } from '../../i18n';
 import { clock, dayLabel, describe } from '../entry';
 import { attempt, Body, Button, Card, DeleteButton, Row, Title } from '../kit';
-import { View } from 'react-native';
 
 export function Journal({ family }: { family: Family }) {
-  const { view, baby, remove } = family;
+  const { view, baby, remove, session } = family;
+  const folderId = String(baby?.photos_folder_id ?? '');
+  const [exports, setExports] = useState<ExportedFile[] | null>(null);
+  const [exportsFailed, setExportsFailed] = useState(false);
+
+  const refreshExports = useCallback(async () => {
+    if (!session || !folderId) return;
+    try {
+      setExports(await listExports(session.email, folderId));
+      setExportsFailed(false);
+    } catch {
+      setExportsFailed(true);
+    }
+  }, [session, folderId]);
+
+  useEffect(() => {
+    void refreshExports();
+  }, [refreshExports]);
   const entries = timeline(view.Feedings, view.Sleep, view.Diapers);
   const days = [...new Set(entries.map((entry) => dayLabel(entry.time)))].slice(0, 14);
 
@@ -32,12 +51,46 @@ export function Journal({ family }: { family: Family }) {
         .join('') +
       `<p>${escapeHtml(t('notice.doctor'))}</p></body>`;
     const { uri } = await Print.printToFileAsync({ html });
+    // A copy goes to the family Drive first; a failure must not stop the share sheet.
+    if (session && folderId) {
+      try {
+        await saveExport(session.email, folderId, exportFileName(new Date()), await new File(uri).bytes());
+        await refreshExports();
+      } catch (error) {
+        Alert.alert('baby-notes', t('journal.exportNotSaved', { message: (error as Error).message }));
+      }
+    }
     await Sharing.shareAsync(uri, { mimeType: 'application/pdf' });
   }
 
   return (
     <>
       <Button label={t('journal.export')} onPress={() => attempt(exportPdf)} />
+      {!!folderId && (
+        <Card>
+          <Title>{t('journal.exports')}</Title>
+          {exportsFailed && <Body soft>{t('journal.exportsUnavailable')}</Body>}
+          {!exportsFailed && exports?.length === 0 && <Body soft>{t('journal.exportsEmpty')}</Body>}
+          {(exports ?? []).map((file) => (
+            <Row key={file.id}>
+              <View style={{ flex: 1 }}>
+                <Body>{file.name}</Body>
+                <Body soft>{new Date(file.createdTime).toLocaleString(language())}</Body>
+              </View>
+              <Button quiet label={t('common.open')} onPress={() => void Linking.openURL(file.webViewLink)} />
+              <DeleteButton
+                onConfirm={() =>
+                  attempt(async () => {
+                    await deleteExport(session!.email, file.id);
+                    await refreshExports();
+                    Alert.alert(t('journal.exportDeleted'));
+                  })
+                }
+              />
+            </Row>
+          ))}
+        </Card>
+      )}
       {!entries.length && <Body soft>{t('journal.empty')}</Body>}
       {days.map((day) => (
         <Card key={day}>

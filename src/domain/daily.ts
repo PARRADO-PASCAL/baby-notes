@@ -50,3 +50,10 @@ export function duration(minutes: number): string {
 export function escapeHtml(text: string): string {
   return text.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 }
+
+/** File name of an exported report, in local time so it matches what the parent sees. */
+export function exportFileName(now: Date): string {
+  const two = (n: number) => String(n).padStart(2, '0');
+  const day = `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`;
+  return `baby-notes-${day}-${two(now.getHours())}${two(now.getMinutes())}.pdf`;
+}

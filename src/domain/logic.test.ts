@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 import { eventFor } from './calendar.ts';
-import { duration, escapeHtml, lastFeeding, nextFeedingAt, runningSleep, sleepMinutesToday, timeline } from './daily.ts';
+import { duration, escapeHtml, exportFileName, lastFeeding, nextFeedingAt, runningSleep, sleepMinutesToday, timeline } from './daily.ts';
 import { lmsAt, percentile, valueAt, zScore } from './growth.ts';
 import { createRow } from './records.ts';
 
@@ -56,4 +56,9 @@ test('sleep of the day counts only time since local midnight, running sleep incl
   ];
   assert.equal(sleepMinutesToday(sleeps, now), 60 + 90 + 30);
   assert.equal(sleepMinutesToday([], now), 0);
+});
+
+test('exported reports get a dated, sortable file name in local time', () => {
+  assert.equal(exportFileName(new Date(2026, 11, 6, 9, 5)), 'baby-notes-2026-12-06-0905.pdf');
+  assert.notEqual(exportFileName(new Date(2026, 11, 6, 9, 5)), exportFileName(new Date(2026, 11, 6, 9, 6)));
 });

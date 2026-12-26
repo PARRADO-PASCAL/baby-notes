@@ -154,5 +154,12 @@
   "today.summarySleep": "Sommeil aujourd’hui",
   "today.summaryAsleep": "Dort depuis",
   "today.summaryNone": "—",
-  "start.signInCancelled": "Connexion interrompue. Si l’écran Google a affiché une erreur, le client OAuth Android de cette version de l’application est probablement absent ou incorrect (voir le README, section 1)."
+  "start.signInCancelled": "Connexion interrompue. Si l’écran Google a affiché une erreur, le client OAuth Android de cette version de l’application est probablement absent ou incorrect (voir le README, section 1).",
+  "journal.exportedOn": "Exporté le {date}",
+  "journal.exportNotSaved": "Le PDF n’a pas pu être enregistré dans Drive ({message}). Il va être partagé quand même.",
+  "journal.exports": "Exports enregistrés dans Drive",
+  "journal.exportsEmpty": "Aucun export enregistré.",
+  "journal.exportsUnavailable": "Liste indisponible pour l’instant (réseau ou accès à Drive).",
+  "journal.exportDeleted": "Mis à la corbeille de Drive.",
+  "common.open": "Ouvrir"
 }

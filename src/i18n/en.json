@@ -154,5 +154,12 @@
   "today.summarySleep": "Sleep today",
   "today.summaryAsleep": "Asleep for",
   "today.summaryNone": "—",
-  "start.signInCancelled": "Sign-in interrupted. If the Google screen showed an error, the Android OAuth client for this version of the app is probably missing or wrong (see the README, section 1)."
+  "start.signInCancelled": "Sign-in interrupted. If the Google screen showed an error, the Android OAuth client for this version of the app is probably missing or wrong (see the README, section 1).",
+  "journal.exportedOn": "Exported on {date}",
+  "journal.exportNotSaved": "The PDF could not be saved to Drive ({message}). It will still be shared.",
+  "journal.exports": "Exports saved in Drive",
+  "journal.exportsEmpty": "No saved exports.",
+  "journal.exportsUnavailable": "List unavailable for now (network or Drive access).",
+  "journal.exportDeleted": "Moved to the Drive bin.",
+  "common.open": "Open"
 }
