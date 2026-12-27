@@ -1,0 +1,35 @@
+{
+ "numbers": [
+  {
+   "number": "15",
+   "sourceId": "sp-emergency",
+   "label": {
+    "fr": "Samu, urgence médicale",
+    "en": "Samu, medical emergency"
+   }
+  },
+  {
+   "number": "112",
+   "sourceId": "sp-emergency",
+   "label": {
+    "fr": "Urgence, numéro européen",
+    "en": "European emergency number"
+   }
+  },
+  {
+   "number": "114",
+   "sourceId": "sp-emergency",
+   "sms": true,
+   "label": {
+    "fr": "Par SMS pour sourds et malentendants",
+    "en": "By text for deaf and hard of hearing people"
+   }
+  }
+ ],
+ "situations": [
+  "choking",
+  "fever",
+  "crying",
+  "safe-sleep"
+ ]
+}

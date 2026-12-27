@@ -1,0 +1,250 @@
+[
+ {
+  "id": "pregnancy",
+  "unit": "pregnancyWeeks",
+  "from": 0,
+  "to": 45,
+  "items": [
+   {
+    "theme": "sleep",
+    "sourceId": "sante-sleep",
+    "text": {
+     "fr": "Préparez un lit avec un matelas ferme et ajusté, sans oreiller ni tour de lit, à installer dans votre chambre.",
+     "en": "Prepare a cot with a firm fitted mattress, no pillow or bumper, to put in your room."
+    }
+   },
+   {
+    "theme": "meals",
+    "sourceId": "sante-breastfeeding",
+    "text": {
+     "fr": "Renseignez-vous sur l’allaitement et la préparation des biberons avant la naissance.",
+     "en": "Read about breastfeeding and bottle preparation before the birth."
+    }
+   },
+   {
+    "theme": "parent",
+    "sourceId": "spf-parents",
+    "text": {
+     "fr": "Un environnement sans tabac protège votre bébé : Tabac Info Service peut aider.",
+     "en": "A smoke-free home protects your baby: Tabac Info Service can help."
+    }
+   },
+   {
+    "theme": "parent",
+    "sourceId": "sante-postpartum",
+    "text": {
+     "fr": "Choisissez dès maintenant à qui parler si le moral baisse après la naissance.",
+     "en": "Decide now who to talk to if your mood drops after the birth."
+    }
+   }
+  ]
+ },
+ {
+  "id": "newborn",
+  "unit": "months",
+  "from": 0,
+  "to": 4,
+  "items": [
+   {
+    "theme": "learning",
+    "sourceId": "days-activities",
+    "text": {
+     "fr": "Parlez-lui, portez-le, massez-le : les repas, le bain et la promenade sont déjà des moments d’éveil.",
+     "en": "Talk to, carry and massage your baby: feeds, bath and walks already stimulate."
+    }
+   },
+   {
+    "theme": "sleep",
+    "sourceId": "sante-sleep",
+    "text": {
+     "fr": "Toujours sur le dos, dans son lit, dans une chambre à 18-20 °C.",
+     "en": "Always on the back, in the cot, in a room at 18-20 °C."
+    }
+   },
+   {
+    "theme": "meals",
+    "sourceId": "who-feeding",
+    "text": {
+     "fr": "Le lait suffit. L’OMS recommande l’allaitement exclusif pendant les 6 premiers mois.",
+     "en": "Milk is enough. WHO recommends exclusive breastfeeding for the first 6 months."
+    }
+   },
+   {
+    "theme": "parent",
+    "sourceId": "ameli-shaking",
+    "text": {
+     "fr": "Demandez à un proche de confiance de prendre le relais un moment.",
+     "en": "Ask someone you trust to take over for a while."
+    }
+   }
+  ]
+ },
+ {
+  "id": "discovery",
+  "unit": "months",
+  "from": 4,
+  "to": 6,
+  "items": [
+   {
+    "theme": "learning",
+    "sourceId": "days-milestones",
+    "text": {
+     "fr": "Laissez-le attraper des objets et babiller, chacun à son rythme.",
+     "en": "Let your baby grasp objects and babble, at their own pace."
+    }
+   },
+   {
+    "theme": "sleep",
+    "sourceId": "sante-sleep",
+    "text": {
+     "fr": "Son lit reste dans votre chambre jusque vers 6 mois.",
+     "en": "Keep the cot in your room until about 6 months."
+    }
+   },
+   {
+    "theme": "meals",
+    "sourceId": "sante-diversification",
+    "text": {
+     "fr": "Quand vous êtes prêts, proposez quelques cuillères de purée lisse.",
+     "en": "When you are ready, offer a few spoonfuls of smooth purée."
+    }
+   },
+   {
+    "theme": "allergens",
+    "sourceId": "spf-diversification",
+    "text": {
+     "fr": "Inutile de retarder les allergènes : proposez-les un à un et notez les réactions.",
+     "en": "No need to delay allergens: offer them one by one and note reactions."
+    }
+   },
+   {
+    "theme": "parent",
+    "sourceId": "sante-postpartum",
+    "text": {
+     "fr": "Comment allez-vous ? Plus de deux semaines de tristesse méritent d’en parler.",
+     "en": "How are you? More than two weeks of low mood deserves a conversation."
+    }
+   }
+  ]
+ },
+ {
+  "id": "textures",
+  "unit": "months",
+  "from": 6,
+  "to": 9,
+  "items": [
+   {
+    "theme": "learning",
+    "sourceId": "days-milestones",
+    "text": {
+     "fr": "Assis, roulades, premiers déplacements : laissez de la place au sol pour explorer.",
+     "en": "Sitting, rolling, first moves: leave floor space to explore."
+    }
+   },
+   {
+    "theme": "sleep",
+    "sourceId": "sante-sleep",
+    "text": {
+     "fr": "Toujours sur le dos au coucher, sans couverture ni oreiller.",
+     "en": "Still on the back at bedtime, no blanket or pillow."
+    }
+   },
+   {
+    "theme": "meals",
+    "sourceId": "spf-diversification",
+    "text": {
+     "fr": "Passez peu à peu aux aliments écrasés puis aux petits morceaux mous.",
+     "en": "Move gradually to mashed foods, then soft small pieces."
+    }
+   },
+   {
+    "theme": "allergens",
+    "sourceId": "spf-diversification",
+    "text": {
+     "fr": "Continuez à proposer régulièrement les allergènes déjà bien acceptés.",
+     "en": "Keep offering the allergens already introduced."
+    }
+   },
+   {
+    "theme": "parent",
+    "sourceId": "spf-parents",
+    "text": {
+     "fr": "Un moment sans écran à deux ou seul fait du bien à tout le monde.",
+     "en": "A screen-free moment does everyone good."
+    }
+   }
+  ]
+ },
+ {
+  "id": "explorer",
+  "unit": "months",
+  "from": 9,
+  "to": 15,
+  "items": [
+   {
+    "theme": "learning",
+    "sourceId": "days-activities",
+    "text": {
+     "fr": "Coucou-caché, marionnettes, histoires et chansons.",
+     "en": "Peekaboo, puppets, stories and songs."
+    }
+   },
+   {
+    "theme": "sleep",
+    "sourceId": "sante-sleep",
+    "text": {
+     "fr": "Jusqu’à 2 ans, rien dans le lit qui puisse couvrir le visage.",
+     "en": "Until age 2, nothing in the cot that could cover the face."
+    }
+   },
+   {
+    "theme": "meals",
+    "sourceId": "spf-diversification",
+    "text": {
+     "fr": "Aliments à croquer, sans miel avant 1 an ni lait cru.",
+     "en": "Foods to bite; no honey before 1, no raw milk."
+    }
+   },
+   {
+    "theme": "parent",
+    "sourceId": "days-activities",
+    "text": {
+     "fr": "Jouer quelques minutes en étant pleinement présent suffit.",
+     "en": "A few minutes of undivided play is enough."
+    }
+   }
+  ]
+ },
+ {
+  "id": "toddler",
+  "unit": "months",
+  "from": 15,
+  "to": 37,
+  "items": [
+   {
+    "theme": "learning",
+    "sourceId": "days-milestones",
+    "text": {
+     "fr": "Marche, premières phrases : nommez ce que vous voyez et laissez-le répondre.",
+     "en": "Walking, first phrases: name what you see and let your child answer."
+    }
+   },
+   {
+    "theme": "meals",
+    "sourceId": "spf-diversification",
+    "text": {
+     "fr": "Pas de viande, poisson ou œuf cru avant 3 ans.",
+     "en": "No raw meat, fish or egg before age 3."
+    }
+   },
+   {
+    "theme": "parent",
+    "sourceId": "spf-parents",
+    "text": {
+     "fr": "Fixez en famille des règles simples pour les écrans.",
+     "en": "Agree simple screen rules as a family."
+    }
+   }
+  ]
+ }
+]

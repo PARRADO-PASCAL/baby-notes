@@ -1,0 +1,87 @@
+{
+ "spf-diversification": {
+  "publisher": "Santé publique France",
+  "title": "Diversification alimentaire : recommandations pour les enfants jusqu’à 3 ans",
+  "url": "https://santepubliquefrance.fr/content/download/498983/3737723?version=1"
+ },
+ "sante-diversification": {
+  "publisher": "Santé.fr / Santé publique France",
+  "title": "Tout savoir sur la diversification alimentaire de votre enfant",
+  "url": "https://www.sante.fr/node/19853251"
+ },
+ "ameli-choking": {
+  "publisher": "ameli.fr",
+  "title": "Corps étranger inhalé par fausse route",
+  "url": "https://www.ameli.fr/assure/sante/urgence/corps-etrangers/inhale"
+ },
+ "sante-sleep": {
+  "publisher": "Santé.fr",
+  "title": "Comment coucher votre bébé pour lui assurer confort et sécurité ?",
+  "url": "https://www.sante.fr/comment-coucher-votre-bebe-pour-lui-assurer-confort-et-securite"
+ },
+ "sante-fever": {
+  "publisher": "Santé.fr",
+  "title": "Fièvre de l’enfant",
+  "url": "https://www.sante.fr/node/2055429"
+ },
+ "anses-bottle": {
+  "publisher": "Anses",
+  "title": "Biberon : comment le préparer et le conserver",
+  "url": "https://www.anses.fr/fr/content/biberon-comment-le-preparer-et-le-conserver"
+ },
+ "sante-breastfeeding": {
+  "publisher": "Santé.fr / Santé publique France",
+  "title": "Les conseils pour bien démarrer l’allaitement",
+  "url": "https://www.sante.fr/les-conseils-pour-bien-demarrer-lallaitement"
+ },
+ "sp-emergency": {
+  "publisher": "Service-Public.fr",
+  "title": "Numéros d’urgence",
+  "url": "https://www.service-public.gouv.fr/particuliers/actualites/A15841"
+ },
+ "spf-parents": {
+  "publisher": "Santé publique France",
+  "title": "Conseils santé pour les (futurs) parents et leurs jeunes enfants",
+  "url": "https://www.santepubliquefrance.fr/conseils-sante-pour-les-futurs-parents-et-leurs-jeunes-enfants"
+ },
+ "sp-exams": {
+  "publisher": "Service-Public.fr",
+  "title": "Visites médicales de l’enfant : examens obligatoires",
+  "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F967"
+ },
+ "ameli-shaking": {
+  "publisher": "ameli.fr",
+  "title": "Syndrome du bébé secoué",
+  "url": "https://www.ameli.fr/assure/sante/urgence/bebe-enfant/syndrome-bebe-secoue"
+ },
+ "sante-postpartum": {
+  "publisher": "Santé.fr",
+  "title": "Le baby blues et la dépression post-partum",
+  "url": "https://www.sante.fr/le-baby-blues-et-la-depression-post-partum"
+ },
+ "who-feeding": {
+  "publisher": "WHO",
+  "title": "Infant and young child feeding",
+  "url": "https://www.who.int/News-Room/Fact-Sheets/Detail/Infant-and-Young-Child-Feeding"
+ },
+ "who-growth": {
+  "publisher": "WHO",
+  "title": "Child growth standards",
+  "url": "https://www.who.int/tools/child-growth-standards"
+ },
+ "days-activities": {
+  "publisher": "1000 premiers jours (Santé publique France)",
+  "title": "Les activités avec bébé",
+  "url": "https://1000-premiers-jours.fr/fr/les-activites-avec-bebe"
+ },
+ "days-milestones": {
+  "publisher": "1000 premiers jours (Santé publique France)",
+  "title": "Les étapes du développement de bébé",
+  "url": "https://1000-premiers-jours.fr/fr/les-etapes-du-developpement-de-bebe"
+ },
+ "gov-3114": {
+  "publisher": "Ministère de la Santé",
+  "title": "Le numéro national de prévention du suicide",
+  "url": "https://sante.gouv.fr/le-numero-national-de-prevention-du-suicide"
+ }
+}
